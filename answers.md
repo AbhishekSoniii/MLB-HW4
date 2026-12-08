@@ -1,0 +1,20 @@
+GitHub: <repository link>
+Commit: <commit hash>
+
+1. AUC vs. Non-Rank Statistics
+AUC measures the probability that a random buyer scores above a random non-buyer, so any strictly increasing transformation of cosine scores preserves pairwise orderings and leaves AUC unchanged. A useful non-rank alternative is the Brier score on probabilities mapped from cosines (or the mean cosine gap between holders and non-holders). Unlike AUC, it shows whether top-ranked investors are genuinely strong fits rather than merely the best of a weak pool. However, it can mislead when base ownership rates differ widely across IPOs or when poor probability calibration shifts scores without changing rankings.
+
+2. Objective Function, Missing Holdings, and 16D Limits
+For each subspace, we minimize L2-regularized binary cross-entropy on scaled cosines $\tau\cos(m_i, s_j)$ using both full vectors ($Wx_j + b + \Delta_j$ with residual dropout) and cold-start projections ($Wx_j + b$), plus bidirectional BPR ranking loss $\text{softplus}(-\Delta)$ and (in the 6D IPO subspace) a cross-IPO Test 2 pairwise margin loss. Missing holdings are treated as implicit negatives ($y_{ij}=0$), softened by counting any 2025-quarter holding as positive since exited stocks had an 18.2% Q4 re-entry rate. Compressing everything to 16 dimensions inevitably loses stock-specific quirks, narrow sub-industry nuances, and non-linear interactions.
+
+3. Constant Stock Vectors on Test 1 vs. Test 2
+Yes, giving every stock the same vector can still score well on Test 1. Because only 64 of the 200 managers bought any 2025H2 IPO, pointing that shared stock vector toward active IPO buyers lets them outrank passive or established-only funds on nearly every listing. On Test 2, though, the score drops to exactly 0.500 (pure chance): when A and B share the same vector, $\cos(i,A)-\cos(i,B)=0=\cos(j,A)-\cos(j,B)$, so every pair ties. A strong Test 1 score alone can therefore just reflect generic IPO appetite rather than true company-to-investor matching.
+
+4. Two Additional Business Decisions
+First, secondary block placements: when an existing shareholder wants to sell a large stake privately, cosine similarity helps identify institutional buyers whose current portfolios align with that company's style and sector factors. Before relying on it, I would want position-size capacity, stock liquidity, and recent buying or trimming trends. Second, corporate investor-relations targeting: stock-to-stock cosine similarity surfaces peer companies sharing the same institutional base beyond coarse SIC codes, guiding non-deal roadshows. Before trusting it, I would check sell-side analyst overlap and historical meeting-to-ownership conversion rates.
+
+5. Limitations of Reported 13F Holdings
+Reported 13F positions can misrepresent true investor interest for two main reasons. First, passive or benchmark-aware funds often hold stocks purely to track an index rather than out of active conviction. Second, 13Fs leave out short sales, derivatives, and many non-US holdings, merge different portfolio managers under one firm CIK, and only show quarter-end snapshots filed up to 45 days later, missing quick IPO flips. A helpful extra check is tracking post-IPO holding persistence and position size relative to AUM over subsequent quarters, or comparing against roadshow order-book demand.
+
+6. Market-Wide Adoption Effects
+If every bank adopts similar models built on public 13Fs and prospectuses, the edge from using them largely disappears because everyone converges on the same shortlist of likely buyers. Banks would compete less on investor discovery and more on relationships, deal pricing, and private order-book intelligence. Companies might adjust how they frame their S-1 narrative or pick underwriters to appeal to high-scoring investor groups, while broadening allocations to avoid over-concentration. Investors flooded with identical pitches would tune out generic outreach and might mask early accumulation through derivatives or staggered buying to protect their edge.
