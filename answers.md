@@ -1,5 +1,5 @@
-GitHub: <repository link>
-Commit: <commit hash>
+GitHub: <[repository link](https://github.com/AbhishekSoniii/MLB-HW4)>
+Commit: <59ab581fe00714aa460f2b2e6b51302e3329c0b2>
 
 1. AUC vs. Non-Rank Statistics
 AUC measures the probability that a random buyer scores above a random non-buyer, so any strictly increasing transformation of cosine scores preserves pairwise orderings and leaves AUC unchanged. A useful non-rank alternative is the Brier score on probabilities mapped from cosines (or the mean cosine gap between holders and non-holders). Unlike AUC, it shows whether top-ranked investors are genuinely strong fits rather than merely the best of a weak pool. However, it can mislead when base ownership rates differ widely across IPOs or when poor probability calibration shifts scores without changing rankings.
